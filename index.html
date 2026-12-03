@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSphere - Online Learning Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #20213a;
+    background: white;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* NAVBAR */
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px #0000000d;
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #7655e8;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #7655e8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: 2px solid #7655e8;
+    transition: .3s;
+}
+
+.primary {
+    background: #7655e8;
+    color: white;
+}
+
+.primary:hover {
+    background: #5938c6;
+}
+
+.secondary {
+    color: #7655e8;
+}
+
+.secondary:hover {
+    background: #7655e8;
+    color: white;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #f2efff, #faf9ff);
+    padding: 85px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.tagline {
+    color: #7655e8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span,
+.section-title span {
+    color: #7655e8;
+}
+
+.hero p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 35px;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-stats strong {
+    font-size: 22px;
+}
+
+.hero-stats small {
+    color: #777;
+}
+
+.hero-visual {
+    background: linear-gradient(135deg, #7655e8, #49319c);
+    border-radius: 25px;
+    min-height: 330px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.learning-card {
+    background: white;
+    padding: 30px;
+    width: 75%;
+    border-radius: 17px;
+    box-shadow: 0 15px 40px #0002;
+}
+
+.learning-card .emoji {
+    font-size: 55px;
+}
+
+.learning-card p {
+    margin: 10px 0;
+}
+
+.progress {
+    height: 9px;
+    background: #eee;
+    border-radius: 20px;
+    margin: 20px 0 10px;
+}
+
+.progress span {
+    display: block;
+    width: 75%;
+    height: 100%;
+    background: #7655e8;
+    border-radius: 20px;
+}
+
+/* COMMON SECTIONS */
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 9px 18px;
+    border-radius: 25px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #7655e8;
+    color: white;
+    border-color: #7655e8;
+}
+
+/* COURSES */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    border: 1px solid #eee;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px #00000012;
+}
+
+.course-card.hide {
+    display: none;
+}
+
+.course-image {
+    height: 155px;
+    display: grid;
+    place-items: center;
+    font-size: 60px;
+}
+
+.purple { background: #eee8ff; }
+.blue { background: #e5f1ff; }
+.orange { background: #fff0df; }
+.green { background: #e3f8ed; }
+.pink { background: #ffeaf2; }
+.yellow { background: #fff7d9; }
+
+.course-info {
+    padding: 20px;
+}
+
+.category {
+    color: #7655e8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.course-info h3 {
+    font-size: 17px;
+    margin: 9px 0;
+}
+
+.course-info p {
+    color: #888;
+    font-size: 12px;
+}
+
+.course-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+}
+
+.course-bottom strong {
+    color: #7655e8;
+}
+
+.enroll-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #eeeaff;
+    color: #7655e8;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.enroll-btn:hover {
+    background: #7655e8;
+    color: white;
+}
+
+/* ABOUT */
+.about {
+    background: #f7f5ff;
+    padding: 80px 0;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-visual {
+    min-height: 300px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #7655e8, #b6a4ff);
+    display: grid;
+    place-items: center;
+    font-size: 120px;
+}
+
+.about-text h2 {
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.about-text p {
+    color: #777;
+    margin: 18px 0;
+}
+
+.features {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.features li {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* TESTIMONIALS */
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.testimonial {
+    border: 1px solid #eee;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.stars {
+    color: #f5ad30;
+    margin-bottom: 15px;
+}
+
+.testimonial p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* PRICING */
+.pricing {
+    background: #f8f7fc;
+    padding: 80px 0;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.price-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+}
+
+.price-card.popular {
+    border: 2px solid #7655e8;
+}
+
+.price-card h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.price-card h2 small {
+    font-size: 12px;
+    color: #888;
+}
+
+.price-card p {
+    color: #888;
+    font-size: 13px;
+}
+
+.price-card ul {
+    list-style: none;
+    margin: 25px 0;
+    font-size: 13px;
+}
+
+.price-card li {
+    margin: 13px 0;
+}
+
+/* CONTACT */
+.contact-form {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #7655e8;
+}
+
+.contact-form button {
+    align-self: flex-start;
+}
+
+#formMessage {
+    color: green;
+    font-size: 13px;
+}
+
+/* FOOTER */
+footer {
+    background: #20213a;
+    color: white;
+    padding: 35px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-content p {
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .course-grid,
+    .testimonial-grid,
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px 6%;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero-content,
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .course-grid,
+    .testimonial-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2,
+    .about-text h2 {
+        font-size: 27px;
+    }
+
+    .hero-stats {
+        gap: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav class="navbar container">
+    <a href="#home" class="logo">Edu<span>Sphere.</span></a>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#courses" class="btn primary nav-btn">Explore Courses</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-content">
+
+    <div>
+        <div class="tagline">✦ LEARN TODAY, LEAD TOMORROW</div>
+
+        <h1>Learn New Skills.<br>
+        <span>Build Your Future.</span></h1>
+
+        <p>Upgrade your skills with expert-led online courses.
+        Learn at your own pace and turn your goals into achievements.</p>
+
+        <div class="hero-buttons">
+            <a href="#courses" class="btn primary">Explore Courses →</a>
+            <a href="#about" class="btn secondary">Learn More</a>
+        </div>
+
+        <div class="hero-stats">
+            <div><strong>10K+</strong><small>Students</small></div>
+            <div><strong>50+</strong><small>Courses</small></div>
+            <div><strong>4.9/5</strong><small>Rating</small></div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="learning-card">
+            <div class="emoji">🎓</div>
+            <h3>Start Learning</h3>
+            <p>Your future starts here.</p>
+            <div class="progress"><span></span></div>
+            <small>Learning progress: 75%</small>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- COURSES -->
+<section class="section container" id="courses">
+
+<div class="section-title">
+    <div class="tagline">OUR POPULAR COURSES</div>
+    <h2>Explore Our <span>Courses</span></h2>
+    <p>Choose a course and start your learning journey.</p>
+</div>
+
+<div class="filters">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="development">Development</button>
+    <button class="filter-btn" data-category="data">Data & AI</button>
+    <button class="filter-btn" data-category="design">Design</button>
+    <button class="filter-btn" data-category="business">Business</button>
+</div>
+
+<div class="course-grid">
+
+    <div class="course-card" data-category="development">
+        <div class="course-image purple">💻</div>
+        <div class="course-info">
+            <span class="category">DEVELOPMENT</span>
+            <h3>Complete Web Development</h3>
+            <p>By John Smith · 12 Weeks</p>
+            <div class="course-bottom"><span>⭐ 4.9</span><strong>₹1,499</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+        </div>
+    </div>
+
+    <div class="course-card" data-category="development">
+        <div class="course-image blue">🐍</div>
+        <div class="course-info">
+            <span class="category">DEVELOPMENT</span>
+            <h3>Python Programming</h3>
+            <p>By Sarah Wilson · 8 Weeks</p>
+            <div class="course-bottom"><span>⭐ 4.8</span><strong>₹999</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+        </div>
+    </div>
+
+    <div class="course-card" data-category="data">
+        <div class="course-image orange">📊</div>
+        <div class="course-info">
+            <span class="category">DATA & AI</span>
+            <h3>Data Science Fundamentals</h3>
+            <p>By Alex Brown · 10 Weeks</p>
+            <div class="course-bottom"><span>⭐ 4.9</span><strong>₹1,799</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+        </div>
+    </div>
+
+    <div class="course-card" data-category="data">
+        <div class="course-image green">🤖</div>
+        <div class="course-info">
+            <span class="category">DATA & AI</span>
+            <h3>Introduction to AI</h3>
+            <p>By David Lee · 6 Weeks</p>
+            <div class="course-bottom"><span>⭐ 4.7</span><strong>₹1,299</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+        </div>
+    </div>
+
+    <div class="course-card" data-category="design">
+        <div class="course-image pink">🎨</div>
+        <div class="course-info">
+            <span class="category">DESIGN</span>
+            <h3>UI/UX Design Masterclass</h3>
+            <p>By Emma Davis · 7 Weeks</p>
+            <div class="course-bottom"><span>⭐ 4.8</span><strong>₹1,199</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+        </div>
+    </div>
+
+    <div class="course-card" data-category="business">
+        <div class="course-image yellow">📱</div>
+        <div class="course-info">
+            <span class="category">BUSINESS</span>
+            <h3>Digital Marketing</h3>
+            <p>By Michael Clark · 5 Weeks</p>
+            <div class="course-bottom"><span>⭐ 4.6</span><strong>₹899</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<div class="container about-content">
+
+    <div class="about-visual">🚀</div>
+
+    <div class="about-text">
+        <div class="tagline">WHY CHOOSE EDUSPHERE?</div>
+        <h2>Make Learning Simple, <span>Flexible & Fun.</span></h2>
+
+        <p>We help learners build practical skills through accessible lessons and expert guidance.</p>
+
+        <ul class="features">
+            <li>✓ Expert Instructors</li>
+            <li>✓ Learn At Your Own Pace</li>
+            <li>✓ Affordable Courses</li>
+            <li>✓ Course Completion Certificates</li>
+        </ul>
+
+        <a href="#courses" class="btn primary">Start Learning →</a>
+    </div>
+
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section container" id="reviews">
+
+<div class="section-title">
+    <div class="tagline">STUDENT STORIES</div>
+    <h2>What Our Students <span>Say</span></h2>
+    <p>Hear from our learners.</p>
+</div>
+
+<div class="testimonial-grid">
+
+    <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"The courses are easy to understand and helped me improve my coding skills."</p>
+        <h4>Riya Sharma</h4>
+        <small>Web Development Student</small>
+    </div>
+
+    <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"I love the flexibility. I can learn whenever I have free time."</p>
+        <h4>Rahul Verma</h4>
+        <small>Python Student</small>
+    </div>
+
+    <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"A great learning experience with useful lessons and clear explanations."</p>
+        <h4>Ananya Singh</h4>
+        <small>UI/UX Student</small>
+    </div>
+
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+<div class="container">
+
+<div class="section-title">
+    <div class="tagline">SIMPLE PRICING</div>
+    <h2>Choose Your <span>Plan</span></h2>
+    <p>Select a plan that fits your learning goals.</p>
+</div>
+
+<div class="pricing-grid">
+
+    <div class="price-card">
+        <h3>Basic</h3>
+        <h2>₹499 <small>/month</small></h2>
+        <p>Great for getting started.</p>
+        <ul>
+            <li>✓ 3 Courses</li>
+            <li>✓ Basic Support</li>
+            <li>✓ Learning Materials</li>
+        </ul>
+        <a href="#contact" class="btn secondary">Choose Basic</a>
+    </div>
+
+    <div class="price-card popular">
+        <h3>Pro ⭐</h3>
+        <h2>₹999 <small>/month</small></h2>
+        <p>For serious learners.</p>
+        <ul>
+            <li>✓ 10 Courses</li>
+            <li>✓ Priority Support</li>
+            <li>✓ Course Certificates</li>
+        </ul>
+        <a href="#contact" class="btn primary">Choose Pro</a>
+    </div>
+
+    <div class="price-card">
+        <h3>Premium</h3>
+        <h2>₹1,499 <small>/month</small></h2>
+        <p>For unlimited learning.</p>
+        <ul>
+            <li>✓ All Courses</li>
+            <li>✓ Personal Guidance</li>
+            <li>✓ All Certificates</li>
+        </ul>
+        <a href="#contact" class="btn secondary">Choose Premium</a>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section container" id="contact">
+
+<div class="section-title">
+    <div class="tagline">GET IN TOUCH</div>
+    <h2>Let's Start a <span>Conversation</span></h2>
+    <p>Have a question? Send us a message.</p>
+</div>
+
+<form class="contact-form" id="contactForm">
+
+    <div class="form-row">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+    </div>
+
+    <input type="text" id="subject" placeholder="Subject" required>
+
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+
+    <button type="submit" class="btn primary">Send Message →</button>
+
+    <p id="formMessage"></p>
+
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container footer-content">
+
+    <div>
+        <a href="#home" class="logo">Edu<span>Sphere.</span></a>
+        <p>Learn New Skills. Build Your Future.</p>
+    </div>
+
+    <p>© 2026 EduSphere. All Rights Reserved.</p>
+
+    <p><a href="#home">Home</a> ·
+    <a href="#courses">Courses</a> ·
+    <a href="#contact">Contact</a></p>
+
+</div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// MOBILE MENU
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+    });
+});
+
+// COURSE FILTER
+const filterButtons = document.querySelectorAll(".filter-btn");
+const courseCards = document.querySelectorAll(".course-card");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+
+        const category = this.dataset.category;
+
+        courseCards.forEach(card => {
+
+            if(category === "all" || card.dataset.category === category) {
+                card.classList.remove("hide");
+            } else {
+                card.classList.add("hide");
+            }
+
+        });
+
+    });
+
+});
+
+// ENROLL BUTTON
+document.querySelectorAll(".enroll-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+        const courseName = this.parentElement.querySelector("h3").textContent;
+
+        alert("Thank you for choosing " + courseName + "! Enrollment is coming soon.");
+    });
+
+});
+
+// CONTACT FORM
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const formMessage = document.getElementById("formMessage");
+
+    if(!name || !email || !subject || !message) {
+        formMessage.style.color = "red";
+        formMessage.textContent = "Please fill all fields.";
+        return;
+    }
+
+    formMessage.style.color = "green";
+    formMessage.textContent = "Thank you " + name + "! Your message has been received.";
+
+    contactForm.reset();
+
+});
+
+</script>
+
+</body>
+</html>
